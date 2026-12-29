@@ -94,10 +94,9 @@ under artifacts; both exceed the documented OIDC minimums of npm 11.5.1 and
 Node 22.14.0.
 [Official trusted-publisher guidance](https://docs.npmjs.com/trusted-publishers/)
 describes GitHub-hosted OIDC and the exact owner/repository/workflow/environment
-binding. For both proposed packages, the intended binding is owner `bijux`,
-repository `bijux-ro-crate-node`, workflow `release-npm.yml`, environment
-`npm-publication`. This is a setup requirement, not evidence that the owner has
-configured it. Public repository/public package trusted publishing automatically
+binding. Publication remains disabled. Before enabling it, an authorized owner
+must select and verify the repository, workflow and environment binding; no
+trusted-publisher configuration is implied by a repository rename. Public repository/public package trusted publishing automatically
 produces provenance; do not invent a provenance receipt for a local pack.
 
 For a package that has no settings yet, an authenticated authorized owner must

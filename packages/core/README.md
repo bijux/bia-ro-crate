@@ -69,4 +69,4 @@ fail without network fallback. Report severity buckets are CRITICAL (50), ERROR
 whether crate validation completed; the validator owns that outcome contract.
 
 Version 0.1.0. Apache-2.0; LICENSE, NOTICE and bundled dependency licenses ship
-with the package. Source: [bijux-ro-crate-node](https://github.com/bijux/bijux-ro-crate-node).
+with the package. Source: [bia-ro-crate](https://github.com/bijux/bia-ro-crate).

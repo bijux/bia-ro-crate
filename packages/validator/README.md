@@ -99,7 +99,7 @@ The independent corpus covers all 13 upstream fixture directories plus boundary,
 mutation and realistic manifest cases. The independently captured outcomes and full report
 multisets match the labelled reference snapshot on Node and the qualified browser engines.
 Fresh qualification compares the same immutable bytes against that exact Python
-commit; see [compatibility evidence](https://github.com/bijux/bijux-ro-crate-node/blob/main/docs/compatibility/PARITY.md).
+commit; see [compatibility evidence](https://github.com/bijux/bia-ro-crate/blob/main/docs/compatibility/PARITY.md).
 This finite evidence does not prove equivalence for arbitrary JSON-LD or
 arbitrary ontologies.
 
@@ -113,7 +113,7 @@ Large inputs are held in memory. The session's
 does not supply a CPU deadline. Server validation remains the submission
 service's responsibility.
 
-See repository [compatibility evidence](https://github.com/bijux/bijux-ro-crate-node/blob/main/docs/compatibility/PARITY.md)
+See repository [compatibility evidence](https://github.com/bijux/bia-ro-crate/blob/main/docs/compatibility/PARITY.md)
 for exact tested versions, corpus identities and measured workloads. Python
 transactional editing and additional RO-Crate profiles are outside this release.
 Apache-2.0; LICENSE, NOTICE and LICENSES include upstream code/context and
