@@ -19,6 +19,12 @@ The verifier checks canonical workflow projection and owned workflow admission;
 it does not trust a rewritten local checksum manifest as independent authority.
 The source pin must be tracked before this check can pass.
 
+The product owns its workflow execution expectations in
+`scripts/ci/workflow-execution-policy.json`. The account-workflow test applies
+that declaration to the product workflows without looking up a repository name
+in the standards inventory. The separate standards projection check remains
+active and still requires the accepted registered configuration.
+
 Managed `.bijux/shared/` and generated `.github/` files are refreshed through the
 accepted upstream updater and governance generator. Update their checksum
 manifest together and verify it before committing. Repository-owned validation
