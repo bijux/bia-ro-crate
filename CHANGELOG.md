@@ -5,7 +5,7 @@ Repository changes are recorded by pull request, newest merge first.
 ### [#345](https://github.com/bijux/bijux-ro-crate-node/pull/345) — Standalone product and repository identity
 
 - Run default, CI and Node Make targets from product-owned commands without loading shared standards.
-- Keep foundation checks optional and run product-owned workflow qualification without generated standards code.
+- Keep the shared-library check optional, retire the registry-specific projection check, and run product-owned workflow qualification independently.
 - Prepare repository and package metadata for `bia-ro-crate` while preserving package names and versions.
 
 ### [#344](https://github.com/bijux/bijux-ro-crate-node/pull/344) — Standalone product validation targets

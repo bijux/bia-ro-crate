@@ -70,7 +70,7 @@ test('product Make targets work without the shared framework and propagate failu
     const config = spawnSync('make', ['app-dev-config-check'], {cwd: fixture, env, encoding: 'utf8'})
     assert.equal(config.status, 0, config.stderr)
     assert.match(config.stdout, /config-check\.mts --development/)
-    const mixed = spawnSync('make', ['product-build', 'bijux-standard-check'], {cwd: fixture, env, encoding: 'utf8'})
+    const mixed = spawnSync('make', ['product-build', 'bijux-std-checks'], {cwd: fixture, env, encoding: 'utf8'})
     assert.notEqual(mixed.status, 0, 'standards goals must still require their framework')
   } finally {
     await rm(fixture, {recursive: true, force: true})

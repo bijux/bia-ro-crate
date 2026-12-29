@@ -8,7 +8,7 @@ export TMPDIR ?= $(CURDIR)/artifacts/work
 help:
 	@printf '%s\n' 'Product checks: make ci, make lint, make test' \
 		'Workspace: make node-install, make node-build, make node-check, make node-test' \
-		'Optional foundation checks: make bijux-std-checks, make bijux-standard-check'
+		'Optional foundation check: make bijux-std-checks'
 
 ci ci-pr ci-fast: product-check
 	+$(MAKE) --no-print-directory product-test

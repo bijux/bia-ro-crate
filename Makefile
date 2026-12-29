@@ -2,6 +2,6 @@
 
 include makes/product.mk
 
-ifneq ($(filter bijux-std-checks bijux-standard-check,$(MAKECMDGOALS)),)
+ifneq ($(filter bijux-std-checks,$(MAKECMDGOALS)),)
 include makes/standards.mk
 endif

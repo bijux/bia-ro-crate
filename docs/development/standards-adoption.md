@@ -14,19 +14,11 @@ their public package boundaries. `make help` lists the supported Make surface.
 The equivalent `make product-check` and `make product-test` targets are available
 for focused use. Foundation checks are optional and run only when explicitly selected.
 
-`make bijux-std-checks` fetches the pinned GitHub source and requires its shared
-library digests to match. `make bijux-standard-check` prepares an immutable source
-cache under `artifacts/standards/accepted-source/<sha>` and runs that source's own
-governance verifier. It refuses foreign origins, dirty caches and path aliases.
-The verifier checks canonical workflow projection and owned workflow admission;
-it does not trust a rewritten local checksum manifest as independent authority.
-The source pin must be tracked before this check can pass.
-
-The product owns its workflow execution expectations in
-`scripts/ci/workflow-execution-policy.json`. The account-workflow test applies
-that declaration to the product workflows without looking up a repository name
-in the standards inventory. The separate standards projection check remains
-active and still requires the accepted registered configuration.
+`make bijux-std-checks` is an optional check of the pinned shared library
+digests. Product validation does not invoke it or require a registry entry.
+The product owns its workflow event checks. The generated GitHub standards
+projection remains active during governance handoff and still requires the
+historical registered configuration; it is not evidence of independence.
 
 Managed `.bijux/shared/` and generated `.github/` files are refreshed through the
 accepted upstream updater and governance generator. Update their checksum

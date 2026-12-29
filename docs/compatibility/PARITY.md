@@ -564,8 +564,8 @@ under absolute root `artifacts/tools/browsers` and set PLAYWRIGHT_BROWSERS_PATH.
 The reference preparation requires CPython 3.13.12 and uv 0.11.17; upstream 82-test
 qualification additionally needs the accepted ontology tooling (`check_ontology.py
 --install`) and Java. CI contains exact commands and pinned action references.
-Run actionlint on `.github/workflows/*.yml`, `make bijux-std-checks` and
-`make bijux-standard-check`. A checked-in snapshot is development replay support,
+Run actionlint on `.github/workflows/*.yml` and the product-owned `make ci`.
+A checked-in snapshot is development replay support,
 not replacement evidence for a fresh live candidate differential.
 
 Run products under `artifacts/logs/`, `artifacts/reports/` and

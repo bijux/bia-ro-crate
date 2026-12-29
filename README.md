@@ -123,7 +123,6 @@ npm run check:workspace
 npm run check:types
 make node-check
 make bijux-std-checks
-make bijux-standard-check
 npm run example
 ```
 
