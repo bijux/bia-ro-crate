@@ -122,7 +122,6 @@ npm run test:parity -- --snapshot
 npm run check:workspace
 npm run check:types
 make node-check
-make bijux-std-checks
 npm run example
 ```
 

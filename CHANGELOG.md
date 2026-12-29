@@ -2,6 +2,12 @@
 
 Repository changes are recorded by pull request, newest merge first.
 
+### [#346](https://github.com/bijux/bia-ro-crate/pull/346) — Product-owned governance
+
+- Retire registry-bound foundation projection and the inactive npm publishing workflow.
+- Keep product-owned validation and unpublished package candidates; publication remains disabled.
+- Document that no optional published foundation integration has yet been verified.
+
 ### [#345](https://github.com/bijux/bijux-ro-crate-node/pull/345) — Standalone product and repository identity
 
 - Run default, CI and Node Make targets from product-owned commands without loading shared standards.
