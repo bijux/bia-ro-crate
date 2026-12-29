@@ -10,7 +10,8 @@ help:
 		'Workspace: make node-install, make node-build, make node-check, make node-test' \
 		'Optional foundation checks: make bijux-std-checks, make bijux-standard-check'
 
-ci ci-pr ci-fast: product-check product-test
+ci ci-pr ci-fast: product-check
+	+$(MAKE) --no-print-directory product-test
 lint node-check: product-check
 test node-test: product-test
 node-build: product-build
