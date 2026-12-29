@@ -74,13 +74,19 @@ test('reference images use immutable multi-platform digests', async () => {
   assert.match(compose, /quay\.io\/keycloak\/keycloak:26\.8\.2@sha256:[a-f0-9]{64}/)
 })
 
-test('account qualification does not treat dependency proposals as product validation', async () => {
+test('product validation does not treat dependency proposals as qualified runs', async () => {
   const validation = await readFile(new URL('../../.github/workflows/validation.yml', import.meta.url), 'utf8')
-  const job = validation.match(/^  local-account:\n([\s\S]*?)(?=^  [a-z][a-z-]*:\n|(?![\s\S]))/m)?.[1]
-  assert.ok(job)
-  assert.match(job, /unverified dependency \/ /)
-  assert.match(job, /github\.event\.pull_request\.user\.login != 'dependabot\[bot\]'/)
-  assert.match(job, /github\.event\.pull_request\.head\.ref != 'automation\/dependency-lock-refresh'/)
+  const jobs = [...validation.matchAll(/^  ([A-Za-z_][A-Za-z0-9_-]*):\n([\s\S]*?)(?=^  [A-Za-z_][A-Za-z0-9_-]*:\n|(?![\s\S]))/gm)]
+  assert.ok(jobs.length, 'validation must declare jobs')
+  const check = (name: string, job: string) => {
+    assert.match(job, /^    name:.*unverified dependency \/ /m, `${name} must distinguish unverified runs`)
+    assert.match(job, /^    if:.*github\.event\.pull_request\.user\.login != 'dependabot\[bot\]'.*github\.event\.pull_request\.head\.ref != 'automation\/dependency-lock-refresh'/m, `${name} must exclude dependency proposals`)
+  }
+  for (const [, name, job] of jobs) check(name, job)
+  const account = jobs.find(([, name]) => name === 'local-account')
+  assert.ok(account)
+  assert.throws(() => check(account[1], account[2].replace('unverified dependency / ', '')), /must distinguish/)
+  assert.throws(() => check(account[1], account[2].replace("!= 'dependabot[bot]'", "== 'dependabot[bot]'")), /must exclude/)
   const candidate = await readFile(new URL('../../.github/workflows/package-candidate.yml', import.meta.url), 'utf8')
   assert.match(candidate, /^  workflow_dispatch:/m)
   assert.doesNotMatch(candidate, /^  pull_request:/m)
