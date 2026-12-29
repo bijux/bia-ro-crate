@@ -10,6 +10,8 @@ reference additionally needs its locked Python environment; shipped package vali
 `make node-check`, `make node-test` and `make node-build` delegate to the owning
 npm scripts. The private root owns dependency ordering; core and validator retain
 their public package boundaries. `make help` lists the supported Make surface.
+The product-owned `make product-check` and `make product-test` run the same
+workspace, type and test scripts without loading the shared Make framework.
 
 `make bijux-std-checks` fetches the pinned GitHub source and requires its shared
 library digests to match. `make bijux-standard-check` prepares an immutable source
