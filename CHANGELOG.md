@@ -2,6 +2,11 @@
 
 Repository changes are recorded by pull request, newest merge first.
 
+### [#344](https://github.com/bijux/bijux-ro-crate-node/pull/344) — Standalone product validation targets
+
+- Provide product-owned workspace, type and test commands that do not load the shared Make framework.
+- Build workspace packages before type checks and propagate validation failures.
+
 ### [#343](https://github.com/bijux/bijux-ro-crate-node/pull/343) — Product workflow admission expectations
 
 - Declare account workflow admission expectations in the product and remove the test's repository-name lookup.
