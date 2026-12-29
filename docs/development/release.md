@@ -45,20 +45,12 @@ source tree, package-lock hash, each
 archive SHA-256/integrity, corpus identity and actual check receipts together.
 A source or archive change invalidates any affected qualification.
 
-## Canonical publication dependency
+## Publication is disabled
 
-The exact accepted standard is recorded in
-[the source pin](../../.github/standards/bijux-std.sha). Shared governance declares
-the repository, required checks and ordered package identities. The canonical
-`release-npm.yml` workflow is installed with `BIJUX_NPM_ENABLED=false`; changing a
-repository variable cannot bypass that accepted manifest. Enablement requires a
-reviewed standards change after owner setup and separate release authorization.
-
-The IaC controller accepts the exact successful manual **Package candidate** run
-at current accepted main. Source/tree/lock receipts, archive digests, public
-package metadata and exact inter-package dependencies are checked before the
-protected publishing job. The publisher downloads those inspected bytes and
-never rebuilds or repacks them. See [standards adoption](standards-adoption.md).
+There is no active publishing workflow or foundation publication controller in
+this repository. The package-candidate workflow qualifies artifacts without
+publishing. A future publisher requires a separately reviewed owner decision,
+verified package identities and a source-bound artifact admission procedure.
 
 ## Repository ownership changes
 
@@ -70,12 +62,9 @@ run means a required check is enforced by branch policy. Keep publication
 disabled until the receiving owner has reviewed the release authority and the
 exact package set.
 
-The current standards and IaC publication configuration identify the existing
-repository. Review their ownership and source pins as a coordinated change;
-do not hand-edit synchronized files in this repository. Recheck each npm
-trusted-publisher binding against the accepted owner, repository, workflow and
-environment before publishing. Repository transfer and npm package ownership
-are separate decisions.
+Review trusted-publisher bindings against the actual owner, repository,
+workflow and environment before any future publication. Repository ownership
+and npm package ownership are separate decisions.
 
 Git redirects can help existing clones reach a transferred repository; creating
 a new repository at the previous location permanently removes those redirects.
@@ -89,9 +78,6 @@ and [npm's trusted-publisher guidance](https://docs.npmjs.com/trusted-publishers
 Confirm actual owner control of the scope and both names; unauthenticated 404
 responses prove neither availability nor publish permission. Record the exact
 GitHub repository and public visibility. Candidate packing and trusted publishing have separate runtime requirements.
-The canonical publishing job pins Node 24.21.0 and installs npm 11.21.2 locally
-under artifacts; both exceed the documented OIDC minimums of npm 11.5.1 and
-Node 22.14.0.
 [Official trusted-publisher guidance](https://docs.npmjs.com/trusted-publishers/)
 describes GitHub-hosted OIDC and the exact owner/repository/workflow/environment
 binding. Publication remains disabled. Before enabling it, an authorized owner
@@ -107,16 +93,14 @@ and staged publishing followed by owner 2FA approval. Staging a new name can
 itself create a public placeholder, so it is a registry write and requires
 release authorization. Do not publish a dummy version to reserve names.
 Choose the actual supported bootstrap with the owner before release, then bind
-each package to the accepted canonical workflow. Keep credentials out of logs,
+each package to the separately approved publication workflow. Keep credentials out of logs,
 source, artifacts and PR descriptions.
 
 ## Publish the inspected bytes
 
-Within explicit release authority, dispatch the accepted canonical publisher
-for the exact accepted source and named release set. Ordinary PRs, pushes and
-candidate workflows cannot publish. It must verify admission/checks and the
-qualified archive digests, then publish the already inspected core archive
-with public access. Verify core 0.1.0 registry integrity/availability before
+There is currently no publisher to dispatch. If an owner separately authorizes
+one, it must verify the exact accepted source, checks and qualified archive
+digests, then publish only the already inspected core archive with public access. Verify core 0.1.0 registry integrity/availability before
 publishing the validator archive. Avoid a second unqualified pack at publish.
 Record registry receipts, package versions, archive identities, source tag/SHA
 and available provenance. Tags/releases must identify the same qualified source.
