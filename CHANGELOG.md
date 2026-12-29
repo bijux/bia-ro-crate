@@ -2,6 +2,11 @@
 
 Repository changes are recorded by pull request, newest merge first.
 
+### [#343](https://github.com/bijux/bijux-ro-crate-node/pull/343) — Product workflow admission expectations
+
+- Declare account workflow admission expectations in the product and remove the test's repository-name lookup.
+- Retain the accepted standards projection check; standalone adoption remains incomplete.
+
 ### [#323](https://github.com/bijux/bijux-ro-crate-node/pull/323) — Reference submission test server ownership
 
 - Require the local submission journey to start and restart its own app server.
