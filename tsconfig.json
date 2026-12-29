@@ -38,9 +38,6 @@
       "path": "./tests/package/fixtures/workspace/tsconfig.json"
     },
     {
-      "path": "./tests/standards/tsconfig.tests.json"
-    },
-    {
       "path": "./tests/types/tsconfig.validator-entry.json"
     },
     {
