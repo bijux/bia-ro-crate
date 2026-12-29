@@ -7,11 +7,12 @@ workspace targets. Documentation, Python and Rust libraries are not installed.
 Git, Python and Ruby support development-time standards checks. The independent
 reference additionally needs its locked Python environment; shipped package validation runs in JavaScript.
 
-`make node-check`, `make node-test` and `make node-build` delegate to the owning
-npm scripts. The private root owns dependency ordering; core and validator retain
+`make ci`, `make lint`, `make test`, `make node-check`, `make node-test` and
+`make node-build` use product-owned npm scripts without loading shared Make
+modules. The private root owns dependency ordering; core and validator retain
 their public package boundaries. `make help` lists the supported Make surface.
-The product-owned `make product-check` and `make product-test` run the same
-workspace, type and test scripts without loading the shared Make framework.
+The equivalent `make product-check` and `make product-test` targets are available
+for focused use. Foundation checks are optional and run only when explicitly selected.
 
 `make bijux-std-checks` fetches the pinned GitHub source and requires its shared
 library digests to match. `make bijux-standard-check` prepares an immutable source

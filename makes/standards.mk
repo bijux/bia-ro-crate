@@ -1,3 +1,4 @@
+BIJUX_STD_CAPABILITIES ?= node
 BIJUX_STD_PIN_FILE := .github/standards/bijux-std.sha
 BIJUX_STD_REF ?= $(strip $(shell cat "$(BIJUX_STD_PIN_FILE)"))
 BIJUX_HELP_TARGETS += bijux-std-checks bijux-standard-check
