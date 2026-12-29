@@ -2,6 +2,11 @@
 
 Repository changes are recorded by pull request, newest merge first.
 
+### [#345](https://github.com/bijux/bijux-ro-crate-node/pull/345) — Standalone product checks
+
+- Run default, CI and Node Make targets from product-owned commands without loading shared standards.
+- Keep foundation checks optional and qualify account workflow behavior without generated standards code.
+
 ### [#344](https://github.com/bijux/bijux-ro-crate-node/pull/344) — Standalone product validation targets
 
 - Provide product-owned workspace, type and test commands that do not load the shared Make framework.
