@@ -33,7 +33,7 @@ export async function collectRootTestOwnership(options: Options = {}): Promise<O
     if (tooling && !row.ordinaryScopes.includes('tooling')) row.ordinaryScopes.push('tooling')
   }
   for (const path of discovered) {
-    if (['tests/ci/', 'tests/tooling/', 'tests/parity/', 'tests/standards/'].some(prefix => path.startsWith(prefix)))
+    if (['tests/ci/', 'tests/tooling/', 'tests/parity/'].some(prefix => path.startsWith(prefix)))
       addOrdinary(path, path.startsWith('tests/ci/') || path.startsWith('tests/tooling/'))
   }
   for (const path of exceptions) {

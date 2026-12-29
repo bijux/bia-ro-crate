@@ -1,4 +1,4 @@
-# bijux-ro-crate-node
+# bia-ro-crate
 
 RO-Crate libraries for JavaScript and TypeScript, with local BIA submission
 validation, editable metadata drafts and live browser repair. Node 22 and 24
@@ -123,7 +123,6 @@ npm run check:workspace
 npm run check:types
 make node-check
 make bijux-std-checks
-make bijux-standard-check
 npm run example
 ```
 

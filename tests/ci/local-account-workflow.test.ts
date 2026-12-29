@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFile} from 'node:fs/promises'
-import {spawnSync} from 'node:child_process'
-import {fileURLToPath} from 'node:url'
 
 for (const file of ['validation.yml', 'package-candidate.yml']) {
   test(`${file} requires isolated local account qualification`, async () => {
@@ -76,36 +74,22 @@ test('reference images use immutable multi-platform digests', async () => {
   assert.match(compose, /quay\.io\/keycloak\/keycloak:26\.8\.2@sha256:[a-f0-9]{64}/)
 })
 
-test('owned account job names retain the accepted dependency admission policy', () => {
-  const root = fileURLToPath(new URL('../../', import.meta.url))
-  const script = `
-import json, sys
-from pathlib import Path
-from types import ModuleType
-root = Path(sys.argv[1])
-path = root / '.github/scripts/workflow_execution/source_loading.py'
-source = path.read_bytes()
-loader = ModuleType('bijux_workflow_admission')
-loader.__file__ = str(path)
-exec(compile(source, str(path), 'exec'), loader.__dict__)
-policy = loader.load_package(source)
-configuration = json.loads((root / 'scripts/ci/workflow-execution-policy.json').read_text())
-for filename in ['validation.yml', 'package-candidate.yml']:
-    relative = '.github/workflows/' + filename
-    document = policy.parse_workflow((root / relative).read_bytes(), relative)
-    policy.validate_owned_execution({relative: document}, configuration)
-    if filename != 'validation.yml':
-        continue
-    document['jobs']['local-account']['name'] = 'Local account / unadmitted'
-    try:
-        policy.validate_owned_execution({relative: document}, configuration)
-    except ValueError as error:
-        assert 'admission name prefix missing' in str(error), str(error)
-    else:
-        raise AssertionError('The policy admitted an unprefixed account job')
-`
-  const result = spawnSync('python3', ['-B', '-c', script, root], {encoding:'utf8'})
-  assert.equal(result.status, 0, result.stderr || String(result.error))
+test('product validation does not treat dependency proposals as qualified runs', async () => {
+  const validation = await readFile(new URL('../../.github/workflows/validation.yml', import.meta.url), 'utf8')
+  const jobs = [...validation.matchAll(/^  ([A-Za-z_][A-Za-z0-9_-]*):\n([\s\S]*?)(?=^  [A-Za-z_][A-Za-z0-9_-]*:\n|(?![\s\S]))/gm)]
+  assert.ok(jobs.length, 'validation must declare jobs')
+  const check = (name: string, job: string) => {
+    assert.match(job, /^    name:.*unverified dependency \/ /m, `${name} must distinguish unverified runs`)
+    assert.match(job, /^    if:.*github\.event\.pull_request\.user\.login != 'dependabot\[bot\]'.*github\.event\.pull_request\.head\.ref != 'automation\/dependency-lock-refresh'/m, `${name} must exclude dependency proposals`)
+  }
+  for (const [, name, job] of jobs) check(name, job)
+  const account = jobs.find(([, name]) => name === 'local-account')
+  assert.ok(account)
+  assert.throws(() => check(account[1], account[2].replace('unverified dependency / ', '')), /must distinguish/)
+  assert.throws(() => check(account[1], account[2].replace("!= 'dependabot[bot]'", "== 'dependabot[bot]'")), /must exclude/)
+  const candidate = await readFile(new URL('../../.github/workflows/package-candidate.yml', import.meta.url), 'utf8')
+  assert.match(candidate, /^  workflow_dispatch:/m)
+  assert.doesNotMatch(candidate, /^  pull_request:/m)
 })
 
 test('the required browser journey owns conflict and principal-change coverage', async () => {

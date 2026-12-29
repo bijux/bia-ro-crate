@@ -41,7 +41,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bijux/bijux-ro-crate-node.git",
+    "url": "git+https://github.com/bijux/bia-ro-crate.git",
     "directory": "packages/validator"
   },
   "scripts": {
